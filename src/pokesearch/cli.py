@@ -1,27 +1,26 @@
-"""Command-line entry point."""
-
-from __future__ import annotations
-
-import argparse
-from collections.abc import Sequence
-
-from pokesearch import __version__
 from pokesearch.search import search
 
+def input_to_int_maybe(input:str):
+    try:
+        input_int = int(input)
+        return input_int
+    except ValueError:
+        return -1
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="pokesearch", description="Search for Pokémon.")
-    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    parser.add_argument("query", help="Name (or part of a name) to search for")
-    return parser
+def main() -> int:
+    
+    print("Welcome to PokeSearch CLI!")
+    
+    while True:
 
-
-def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    results = search(args.query)
-    if not results:
-        print(f"No results for {args.query!r}")
-        return 1
-    for name in results:
-        print(name)
+        input_string = input("Search a Pokemon with its name or id! Enter q to quit: ")
+        if input_string == "q":
+            break
+        input_string = input_string.lower()
+        input_int = input_to_int_maybe(input_string)
+        if  input_int == -1:
+            print(search(input_string))
+        else:
+            print(search(id=input_int))
+            
     return 0
