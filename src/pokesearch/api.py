@@ -11,6 +11,42 @@ ABILITIESCATEGORY = "ability/"
 def get_request(url:str) -> Response:
     return requests.get(url)
 
+def get_ability_data(name:str|None=None, id:int|None=None) ->dict:
+    url: str = POKEAPI + ABILITIESCATEGORY
+
+    if name is not None:
+        url += name
+    elif id is not None:
+        url += str(id)
+
+    re:Response = get_request(url)
+
+    #check if request was succesful
+    http_status:int = re.status_code
+    if http_status != 200:
+        raise ValueError("Ability not found!")
+
+    #check if its a dict
+    data = re.json()
+    if not isinstance(data, dict):
+        raise TypeError("Returned Object not dict!")
+    return data
+
+def get_ability_id(data:dict[str, Any]) -> int:
+    return data["id"]
+
+
+def get_ability_name(data:dict[str, Any]) -> str:
+    return data["name"]
+
+
+def get_ability_effect_entry(data:dict[str, Any]) -> str:
+    for entry in data["effect_entries"]:
+        if entry["language"]["name"] == "en":
+            return entry["short_effect"]
+    return "no entry found"
+
+
 def get_item_data(name:str|None=None, id:int|None=None) ->dict:
     url: str = POKEAPI + ITEMCATEGORY
 
@@ -29,7 +65,7 @@ def get_item_data(name:str|None=None, id:int|None=None) ->dict:
     #check if its a dict
     data = re.json()
     if not isinstance(data, dict):
-        raise Exception("Returned Object not dict!")
+        raise TypeError("Returned Object not dict!")
     return data
     
 
@@ -37,7 +73,10 @@ def get_item_category(data:dict[str, Any]):
     return data["category"]["name"]
 
 def get_item_effect_entry(data:dict[str, Any]) -> str:
-    return data["effect_entries"][1]["short_effect"]
+    for entry in data["effect_entries"]:
+        if entry["language"]["name"] == "en":
+            return entry["short_effect"]
+    return "no entry found"
 
 
 def get_item_id(data:dict[str, Any]) -> int:
@@ -48,7 +87,7 @@ def get_item_name(data:dict[str, Any]) -> str:
     return data["name"]
 
 
-def get_item_sprite_url(data:dict[str, Any]) -> str:
+def get_item_sprite_url(data:dict[str, Any]) -> str | None:
     return data["sprites"]["default"]
     
 
@@ -71,7 +110,7 @@ def get_poke_data(name:str|None=None, id:int|None=None) -> dict:
     #check if its a dict
     data = re.json()
     if not isinstance(data, dict):
-        raise Exception("Returned Object not dict!")
+        raise TypeError("Returned Object not dict!")
     return data
 
 
@@ -92,8 +131,7 @@ def get_poke_types(data:dict[str, Any]) -> list[str]:
 
     return type_list
 
-def get_poke_sprite_url(data:dict[str, Any]) -> str:
-    # Spiel-Sprite bleibt bei kleiner Groesse klar; manche Formen haben keinen -> Artwork
+def get_poke_sprite_url(data:dict[str, Any]) -> str | None:
     sprite = data["sprites"]["front_default"]
     if sprite is None:
         sprite = data["sprites"]["other"]["official-artwork"]["front_default"]
@@ -111,4 +149,10 @@ def get_poke_abilities(data:dict[str, Any]) -> list[str]:
 
 def get_spirte_bytes(url:str) -> bytes:
     re:Response = get_request(url)
-    return re.content 
+
+    #check if request was succesful
+    http_status:int = re.status_code
+    if http_status != 200:
+        raise requests.HTTPError("Sprite could not be loaded!")
+
+    return re.content

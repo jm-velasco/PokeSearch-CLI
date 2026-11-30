@@ -3,7 +3,7 @@ from pathlib import Path
 import questionary
 from PIL import Image
 
-from pokesearch.search import search_i, search_p
+from pokesearch.search import search_a, search_i, search_p
 from pokesearch.sprite import POKE_SPRITE_SIZE, image_to_displayable
 
 RESOURCES: Path = Path(__file__).parent / "resources"
@@ -25,6 +25,29 @@ def item_search():
             print(search_i(input_string))
         else:
             print(search_i(id=input_int))
+        questionary.print("──────────────────────────────────────────────────────────────────────────────")
+        choice = questionary.select(
+            "Search again or Quit",
+            choices=[
+                "Search",
+                "Quit",
+            ],
+        ).ask()
+
+        if choice == "Quit":
+            return
+
+def ability_search():
+    while True:
+
+        input_string = questionary.text("What Ability are u searching").ask()
+        input_string = input_string.lower()
+        input_int = input_to_int_maybe(input_string)
+        questionary.print("──────────────────────────────────────────────────────────────────────────────")
+        if  input_int == -1:
+            print(search_a(input_string))
+        else:
+            print(search_a(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
             "Search again or Quit",
@@ -84,6 +107,8 @@ def main() -> int:
 
     if choice == "Pokemon":
         poke_search()
+    elif choice == "Abilities":
+        ability_search()
     elif choice == "Items":
         item_search()
     return 0
