@@ -31,6 +31,10 @@ def get_poke_data(name:str|None=None, id:int|None=None) -> dict:
     return data
 
 
+def get_poke_id(data:dict[str, Any]) -> int:
+    return data["id"]
+
+
 def get_poke_name(data:dict[str, Any]) -> str:
     return data["name"]
 

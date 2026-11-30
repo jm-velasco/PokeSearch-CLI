@@ -42,10 +42,10 @@ def pixel_pair_to_char(top: tuple[int, int, int, int], bottom: tuple[int, int, i
         return f"\x1b[38;2;{bottom[0]};{bottom[1]};{bottom[2]}m▄{RESET}"
     return " "
 
-def image_to_displayable(img_bytes: bytes) -> str:
+def image_to_displayable(img_bytes: bytes, width: int = SPRITE_WIDTH) -> str:
     img = bytes_to_image_rbga(img_bytes)
     img = crop_image(img)
-    img = image_resize(img)
+    img = image_resize(img, width)
 
     width, height = img.size
     lines: list[str] = []
@@ -56,6 +56,6 @@ def image_to_displayable(img_bytes: bytes) -> str:
             first_pixel = img.getpixel((x, y))
             second_pixel = img.getpixel((x, y + 1))
             line += pixel_pair_to_char(first_pixel, second_pixel)
-        lines.append(line.rstrip())
+        lines.append(line)  
 
     return "\n".join(lines)
