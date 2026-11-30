@@ -4,6 +4,12 @@ LABEL_WIDTH: int = 11
 GAP: str = "  │  "
 
 
+def build_info_i(item_id: int, name: str, ) -> list[str]:
+    lines = [f"#{item_id}  {name.capitalize()}", ""]
+    lines.append("")
+    return lines
+
+
 def build_info(poke_id: int, name: str, types: list[str], abilities: list[str]) -> list[str]:
     lines = [f"#{poke_id}  {name.capitalize()}", ""]
     lines.append(f"{'Typ':<{LABEL_WIDTH}}{', '.join(types)}")

@@ -3,14 +3,51 @@ from typing import Any
 import requests
 from requests.models import Response
 
-POKEAPI: str = "https://pokeapi.co/api/v2/pokemon/"
+POKEAPI: str = "https://pokeapi.co/api/v2/"
+POKECATEGORY = "pokemon/"
+ITEMCATEGORY = "item/"
+ABILITIESCATEGORY = "ability/"
 
 def get_request(url:str) -> Response:
     return requests.get(url)
 
+def get_item_data(name:str|None=None, id:int|None=None) ->dict:
+    url: str = POKEAPI + ITEMCATEGORY
+
+    if name is not None:
+        url += name
+    elif id is not None:
+        url += str(id)
+
+    re:Response = get_request(url)
+
+    #check if request was succesful
+    http_status:int = re.status_code
+    if http_status != 200:
+        raise ValueError("Item not found!")
+
+    #check if its a dict
+    data = re.json()
+    if not isinstance(data, dict):
+        raise Exception("Returned Object not dict!")
+    return data
+    
+
+def get_item_id(data:dict[str, Any]) -> int:
+    return data["id"]
+    
+
+def get_item_name(data:dict[str, Any]) -> str:
+    return data["name"]
+
+
+def get_item_sprite_url(data:dict[str, Any]) -> str:
+    return data["sprites"]["default"]
+    
+
 def get_poke_data(name:str|None=None, id:int|None=None) -> dict:
     #check for what argument was given
-    url:str = POKEAPI
+    url:str = POKEAPI + POKECATEGORY
     
     if name is not None:
         url += name

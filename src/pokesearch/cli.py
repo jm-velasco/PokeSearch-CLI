@@ -1,7 +1,7 @@
 from pathlib import Path
 from questionary import Style
 import questionary
-from pokesearch.search import search
+from pokesearch.search import search_i, search_p
 from pokesearch.sprite import image_to_displayable
 
 RESOURCES: Path = Path(__file__).parent / "resources"
@@ -12,6 +12,29 @@ def cli_img() -> str:
     return image_to_displayable(cat_bytes, 20)
 
 
+def item_search():
+    while True:
+
+        input_string = questionary.text("What are Item are u searching").ask()
+        input_string = input_string.lower()
+        input_int = input_to_int_maybe(input_string)
+        questionary.print("──────────────────────────────────────────────────────────────────────────────")
+        if  input_int == -1:
+            print(search_i(input_string))
+        else:
+            print(search_i(id=input_int))
+        questionary.print("──────────────────────────────────────────────────────────────────────────────")
+        choice = questionary.select(
+            "Search again or Quit",
+            choices=[
+                "Search",
+                "Quit",
+            ],
+        ).ask()
+
+        if choice == "Quit":
+            return
+
 def poke_search():
     while True:
 
@@ -20,9 +43,9 @@ def poke_search():
         input_int = input_to_int_maybe(input_string)
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         if  input_int == -1:
-            print(search(input_string))
+            print(search_p(input_string))
         else:
-            print(search(id=input_int))
+            print(search_p(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
             "Search again or Quit",
@@ -45,7 +68,7 @@ def input_to_int_maybe(input:str):
 
 def main() -> int:
     
-    questionary.print("Welcome to PokeSerach CLI! ✨", "bold fg:#00875f bg:#c0c0c0")
+    questionary.print("Welcome to PokeSerach CLI! ✨")
     print(cli_img())
 
     choice = questionary.select(
@@ -55,16 +78,10 @@ def main() -> int:
             "Abilities",
             "Items"
         ],
-        style=Style([
-            ("qmark", "fg:#00875f bold"),
-            ("question", "bold fg:#00875f bg:#c0c0c0"),
-            ("pointer", "fg:#00875f bold"),
-            ("highlighted", "bold fg:#00875f bg:#c0c0c0"),
-            ("selected", "fg:#00875f"),
-            ("answer", "fg:#00875f bold"),
-        ])
     ).ask()
 
     if choice == "Pokemon":
         poke_search()
+    elif choice == "Items":
+        item_search()
     return 0
