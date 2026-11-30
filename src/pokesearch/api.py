@@ -33,6 +33,13 @@ def get_item_data(name:str|None=None, id:int|None=None) ->dict:
     return data
     
 
+def get_item_category(data:dict[str, Any]):
+    return data["category"]["name"]
+
+def get_item_effect_entry(data:dict[str, Any]) -> str:
+    return data["effect_entries"][1]["short_effect"]
+
+
 def get_item_id(data:dict[str, Any]) -> int:
     return data["id"]
     
@@ -86,7 +93,11 @@ def get_poke_types(data:dict[str, Any]) -> list[str]:
     return type_list
 
 def get_poke_sprite_url(data:dict[str, Any]) -> str:
-    return data["sprites"]["other"]["official-artwork"]["front_default"]
+    # Spiel-Sprite bleibt bei kleiner Groesse klar; manche Formen haben keinen -> Artwork
+    sprite = data["sprites"]["front_default"]
+    if sprite is None:
+        sprite = data["sprites"]["other"]["official-artwork"]["front_default"]
+    return sprite
 
 def get_poke_abilities(data:dict[str, Any]) -> list[str]:
     abilities = data["abilities"]

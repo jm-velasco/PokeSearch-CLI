@@ -3,6 +3,8 @@ from io import BytesIO
 from PIL import Image
 
 SPRITE_WIDTH: int = 60
+ITEM_SPRITE_SIZE: int = 30  
+POKE_SPRITE_SIZE: int = 30  
 ALPHA_THRESHOLD: int = 128
 RESET: str = "\x1b[0m"
 
@@ -23,11 +25,15 @@ def crop_image(img: Image.Image) -> Image.Image:
     
     return img
 
-def image_resize(image: Image.Image, new_width:int =SPRITE_WIDTH) -> Image.Image:
+def image_resize(
+    image: Image.Image,
+    new_width: int = SPRITE_WIDTH,
+    resample: Image.Resampling = Image.Resampling.LANCZOS,
+) -> Image.Image:
     height = round(image.height / image.width * new_width)
     height += height % 2
-    
-    return image.resize((new_width, height), Image.Resampling.LANCZOS)
+
+    return image.resize((new_width, height), resample)
 
 
 def pixel_pair_to_char(top: tuple[int, int, int, int], bottom: tuple[int, int, int, int]) -> str:
@@ -42,10 +48,16 @@ def pixel_pair_to_char(top: tuple[int, int, int, int], bottom: tuple[int, int, i
         return f"\x1b[38;2;{bottom[0]};{bottom[1]};{bottom[2]}m▄{RESET}"
     return " "
 
-def image_to_displayable(img_bytes: bytes, width: int = SPRITE_WIDTH) -> str:
+def image_to_displayable(
+    img_bytes: bytes,
+    width: int = SPRITE_WIDTH,
+    crop: bool = True,
+    resample: Image.Resampling = Image.Resampling.LANCZOS,
+) -> str:
     img = bytes_to_image_rbga(img_bytes)
-    img = crop_image(img)
-    img = image_resize(img, width)
+    if crop:
+        img = crop_image(img)
+    img = image_resize(img, width, resample)
 
     width, height = img.size
     lines: list[str] = []

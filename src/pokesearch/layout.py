@@ -4,8 +4,10 @@ LABEL_WIDTH: int = 11
 GAP: str = "  │  "
 
 
-def build_info_i(item_id: int, name: str, ) -> list[str]:
+def build_info_i(item_id: int, name: str, category:str, entry:str) -> list[str]:
     lines = [f"#{item_id}  {name.capitalize()}", ""]
+    lines.append(f"{'Category':<{LABEL_WIDTH}}{category}")
+    lines.append(f"{'Entry':<{LABEL_WIDTH}}{entry}")
     lines.append("")
     return lines
 

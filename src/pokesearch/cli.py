@@ -1,15 +1,17 @@
 from pathlib import Path
-from questionary import Style
+
 import questionary
+from PIL import Image
+
 from pokesearch.search import search_i, search_p
-from pokesearch.sprite import image_to_displayable
+from pokesearch.sprite import POKE_SPRITE_SIZE, image_to_displayable
 
 RESOURCES: Path = Path(__file__).parent / "resources"
 
 
 def cli_img() -> str:
-    cat_bytes = (RESOURCES / "Pika.png").read_bytes()
-    return image_to_displayable(cat_bytes, 20)
+    pika_bytes = (RESOURCES / "pikachu.png").read_bytes()
+    return image_to_displayable(pika_bytes, POKE_SPRITE_SIZE, resample=Image.Resampling.BOX)
 
 
 def item_search():
