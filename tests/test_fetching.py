@@ -41,5 +41,5 @@ def test_get_types2():
 def test_get_sprites_url():
     url = get_poke_sprite_url(get_poke_data("ditto"))
 
-    assert url == "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png"
+    assert url == "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png"
     
