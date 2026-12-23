@@ -17,7 +17,7 @@ def cli_img() -> str:
 def item_search():
     while True:
 
-        input_string = questionary.text("What are Item are u searching").ask()
+        input_string = questionary.text("What Item are you searching").ask()
         input_string = input_string.lower()
         input_int = input_to_int_maybe(input_string)
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
@@ -27,26 +27,27 @@ def item_search():
             print(search_i(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
-            "What's next on ur mind?",
+            "What's next on your mind?",
             choices=[
                 "Search again",
                 "Quit",
                 "Go to Main menu",
-                "Quite",
             ],
         ).ask()
         
         if choice == "Quit":
             return
         elif choice == "Go to Main menu":
-            main()
-        elif choice == "Quite":
-            return 0
+            wants_main = True
+            break
+        
+    if wants_main:
+        main()
 
 def ability_search():
     while True:
 
-        input_string = questionary.text("What Ability are u searching").ask()
+        input_string = questionary.text("What Ability are you searching").ask()
         input_string = input_string.lower()
         input_int = input_to_int_maybe(input_string)
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
@@ -56,26 +57,27 @@ def ability_search():
             print(search_a(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
-            "What's next on ur mind?",
+            "What's next on your mind?",
             choices=[
                 "Search again",
                 "Quit",
                 "Go to Main menu",
-                "Quite",
             ],
         ).ask()
         
         if choice == "Quit":
             return
         elif choice == "Go to Main menu":
+            wants_main = True
+            break
+    
+    if wants_main:
             main()
-        elif choice == "Quite":
-            return 0
 
 def poke_search():
     while True:
 
-        input_string = questionary.text("What are Pokemon are u searching").ask()
+        input_string = questionary.text("What are Pokemon are you searching").ask()
         input_string = input_string.lower()
         input_int = input_to_int_maybe(input_string)
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
@@ -85,21 +87,22 @@ def poke_search():
             print(search_p(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
-            "What's next on ur mind?",
+            "What's next on your mind?",
             choices=[
                 "Search again",
                 "Quit",
                 "Go to Main menu",
-                "Quite",
             ],
         ).ask()
 
         if choice == "Quit":
             return
         elif choice == "Go to Main menu":
-            main()
-        elif choice == "Quite":
-            return 0
+            wants_main = True
+            break
+        
+    if wants_main:
+        main()
     
 
 def input_to_int_maybe(input:str):
@@ -115,12 +118,12 @@ def main() -> int:
     print(cli_img())
 
     choice = questionary.select(
-        "What are u searching?",
+        "What are you searching?",
         choices=[
             "Pokemon",
             "Abilities",
             "Items",
-            "Quite",
+            "Quit",
         ],
     ).ask()
 
@@ -130,6 +133,6 @@ def main() -> int:
         ability_search()
     elif choice == "Items":
         item_search()
-    elif choice == "Quite":
+    elif choice == "Quit":
         return 0
     return 0
