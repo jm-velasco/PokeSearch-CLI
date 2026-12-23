@@ -27,18 +27,21 @@ def item_search():
             print(search_i(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
-            "Search again, Quit or go to the main menu?",
+            "What's next on ur mind?",
             choices=[
-                "Search",
+                "Search again",
                 "Quit",
-                "Main menu",
+                "Go to Main menu",
+                "Quite",
             ],
         ).ask()
-
+        
         if choice == "Quit":
             return
-        elif choice == "Main menu":
+        elif choice == "Go to Main menu":
             main()
+        elif choice == "Quite":
+            return 0
 
 def ability_search():
     while True:
@@ -53,18 +56,21 @@ def ability_search():
             print(search_a(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
-            "Search again or Quit",
+            "What's next on ur mind?",
             choices=[
-                "Search",
+                "Search again",
                 "Quit",
-                "Main menu",
+                "Go to Main menu",
+                "Quite",
             ],
         ).ask()
-
+        
         if choice == "Quit":
             return
-        elif choice == "Main menu":
-                    main()
+        elif choice == "Go to Main menu":
+            main()
+        elif choice == "Quite":
+            return 0
 
 def poke_search():
     while True:
@@ -79,18 +85,21 @@ def poke_search():
             print(search_p(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
-            "Search again or Quit",
+            "What's next on ur mind?",
             choices=[
-                "Search",
+                "Search again",
                 "Quit",
-                "Main menu",
+                "Go to Main menu",
+                "Quite",
             ],
         ).ask()
 
         if choice == "Quit":
             return
-        elif choice == "Main menu":
-                    main()
+        elif choice == "Go to Main menu":
+            main()
+        elif choice == "Quite":
+            return 0
     
 
 def input_to_int_maybe(input:str):
@@ -110,7 +119,8 @@ def main() -> int:
         choices=[
             "Pokemon",
             "Abilities",
-            "Items"
+            "Items",
+            "Quite",
         ],
     ).ask()
 
@@ -120,4 +130,6 @@ def main() -> int:
         ability_search()
     elif choice == "Items":
         item_search()
+    elif choice == "Quite":
+        return 0
     return 0
