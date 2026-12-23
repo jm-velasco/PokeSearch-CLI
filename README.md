@@ -17,7 +17,7 @@ If no sprite was found it will be skip and none will be displayed same with shor
 - [uv](https://docs.astral.sh/uv/)
 - A terminal with 24-bit color support for the sprites
 
-I used the Zed Terminal so might not work perfectly with every terminal.
+Tested on Zed and VSC.
 
 ## Installation
 
@@ -36,7 +36,6 @@ uv run pokesearch
 Pick what you want to search for Pokemon, Abilities or Items.
 Now you can search via Name or ID.
 Names use the English PokeAPI spelling: lowercase, with hyphens instead of spaces (`mr-mime`, `choice-band`).
-If u want to change what to search u need to quit and run the program again. Might fix it later but im kinda lazy :)
 
 ## Credits
 
