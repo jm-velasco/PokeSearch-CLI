@@ -27,15 +27,18 @@ def item_search():
             print(search_i(id=input_int))
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
         choice = questionary.select(
-            "Search again or Quit",
+            "Search again, Quit or go to the main menu?",
             choices=[
                 "Search",
                 "Quit",
+                "Main menu",
             ],
         ).ask()
 
         if choice == "Quit":
             return
+        elif choice == "Main menu":
+            main()
 
 def ability_search():
     while True:
@@ -54,11 +57,14 @@ def ability_search():
             choices=[
                 "Search",
                 "Quit",
+                "Main menu",
             ],
         ).ask()
 
         if choice == "Quit":
             return
+        elif choice == "Main menu":
+                    main()
 
 def poke_search():
     while True:
@@ -77,11 +83,14 @@ def poke_search():
             choices=[
                 "Search",
                 "Quit",
+                "Main menu",
             ],
         ).ask()
 
         if choice == "Quit":
             return
+        elif choice == "Main menu":
+                    main()
     
 
 def input_to_int_maybe(input:str):
