@@ -77,7 +77,7 @@ def ability_search():
 def poke_search():
     while True:
 
-        input_string = questionary.text("What are Pokemon are you searching").ask()
+        input_string = questionary.text("What Pokemon are you searching").ask()
         input_string = input_string.lower()
         input_int = input_to_int_maybe(input_string)
         questionary.print("──────────────────────────────────────────────────────────────────────────────")
@@ -114,7 +114,7 @@ def input_to_int_maybe(input:str):
 
 def main() -> int:
     
-    questionary.print("Welcome to PokeSerach CLI! ✨")
+    questionary.print("Welcome to PokeSearch CLI! ✨")
     print(cli_img())
 
     choice = questionary.select(
