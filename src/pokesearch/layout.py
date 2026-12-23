@@ -21,7 +21,7 @@ def build_info_i(item_id: int, name: str, category:str, entry:str) -> list[str]:
 
 def build_info(poke_id: int, name: str, types: list[str], abilities: list[str]) -> list[str]:
     lines = [f"#{poke_id}  {name.capitalize()}", ""]
-    lines.append(f"{'Typ':<{LABEL_WIDTH}}{', '.join(types)}")
+    lines.append(f"{'Type':<{LABEL_WIDTH}}{', '.join(types)}")
     lines.append("")
 
     for i, ability in enumerate(abilities):
